@@ -371,13 +371,13 @@ const setSpin=()=>mus.classList.toggle('spin',!aud.paused);
 aud.addEventListener('play',setSpin);aud.addEventListener('pause',setSpin);
 const norm=t=>(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').toLowerCase();
 function renderList(){ $('#mlist').innerHTML=songs.filter(x=>!x.rieng||x.id===curId).map(x=>'<button data-id="'+x.id+'" class="'+(x.id===curId?'cur':'')+'">'+(x.id===curId?'♪ ':'')+x.ten+'</button>').join('')||'<small>Chưa có bài nào.</small>'; }
-function pick(id,play){const x=songs.find(y=>y.id===id); if(!x)return; curId=id; aud.src=KHO+x.file; renderList(); try{localStorage.setItem('nhacThiep',id)}catch(e){} if(play)aud.play().catch(()=>{}); }
+function pick(id,play){const x=songs.find(y=>y.id===id); if(!x)return; curId=id; aud.src=x.local?x.file:KHO+x.file; renderList(); try{localStorage.setItem('nhacThiep',id)}catch(e){} if(play)aud.play().catch(()=>{}); }
 $('#mlist').onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.id,true)};
 $('#mset').onclick=e=>{e.preventDefault();panel.classList.remove('on');if(!$('#sua'))moSua()};
 $('#moff').onclick=()=>{userOff=true;aud.pause();panel.classList.remove('on')};
 mus.onclick=()=>{ if(!aud.paused&&!panel.classList.contains('on')){panel.classList.add('on');return} if(aud.paused&&curId&&!panel.classList.contains('on')){aud.play().catch(()=>{});panel.classList.add('on');return} panel.classList.toggle('on') };
 Promise.all([fetch(KHO+'list.json').then(r=>r.json()), fetch('nhac.txt?t='+Date.now()).then(r=>r.ok?r.text():'').catch(()=>'')]).then(([d,txt])=>{
-  songs=d.bai||[];
+  songs=(d.bai||[]).slice(); songs.unshift({id:'vay-cuoi',ten:'ERIK x Kai Đinh - Váy Cưới',file:'vay-cuoi.mp3',rieng:false,local:true});
   txt=(txt||'').split('\n').map(x=>x.trim()).find(x=>x&&!x.startsWith('#'))||'';
   if(txt){ if(songs.some(x=>x.id===txt)) CFG.musicId=txt; else CFG.musicName=txt; }
   const qs=new URLSearchParams(location.search).get('nhac'); let saved=''; try{saved=localStorage.getItem('nhacThiep')||''}catch(e){}
@@ -385,7 +385,7 @@ Promise.all([fetch(KHO+'list.json').then(r=>r.json()), fetch('nhac.txt?t='+Date.
   const find=n=>n&&songs.find(x=>norm(x.ten).includes(norm(n)));
   if(!id||!songs.some(x=>x.id===id)){const m=find(CFG.musicFallback)||songs.find(x=>!x.rieng); if(m)id=m.id}
   if(id)pick(id,wantPlay); else renderList();
-}).catch(()=>{mus.style.display='none'});
+}).catch(()=>{songs=[{id:'vay-cuoi',ten:'ERIK x Kai Đinh - Váy Cưới',file:'vay-cuoi.mp3',local:true}];pick('vay-cuoi',wantPlay)});
 // bảng đổi nhạc mặc định: mở từ nút ♪ → Đổi nhạc mặc định
 const SUA=false;
 const EDIT='https://github.com/phamducstudio-creator/thiep-tin-lai/edit/main/nhac.txt';
@@ -412,10 +412,20 @@ $('#env').onclick=()=>{const e=$('#env');if(e.classList.contains('open'))return;
 
 // tự mở phong bì sau 2,5 giây, rồi tự cuộn chậm; khách chạm/cuộn tay thì dừng
 if(!SUA) setTimeout(()=>{ if(!$('#env').classList.contains('open')) $('#env').click() },2500);
-let autoOn=true; const stopAuto=()=>{autoOn=false};
-['wheel','touchstart','pointerdown','keydown'].forEach(ev=>addEventListener(ev,stopAuto,{passive:true}));
-$('#env').addEventListener('click',()=>{ if(SUA)return; autoOn=true; setTimeout(function step(){ if(!autoOn)return;
-  if(innerHeight+scrollY>=document.body.scrollHeight-2)return; scrollBy(0,1); setTimeout(step,28)},3500)},{capture:false});
+// tự cuộn ảnh: chạm giữ thì dừng, buông ra 1,5 giây thì chạy tiếp
+let started=false, hold=false, idleT=0;
+const atEnd=()=>innerHeight+scrollY>=document.documentElement.scrollHeight-2;
+const pause=()=>{hold=true;clearTimeout(idleT)};
+const resume=(ms)=>{clearTimeout(idleT);idleT=setTimeout(()=>{hold=false},ms)};
+addEventListener('touchstart',pause,{passive:true});
+addEventListener('pointerdown',pause,{passive:true});
+addEventListener('touchend',()=>resume(1500),{passive:true});
+addEventListener('touchcancel',()=>resume(1500),{passive:true});
+addEventListener('pointerup',()=>resume(1500),{passive:true});
+addEventListener('wheel',()=>{pause();resume(2500)},{passive:true});
+let acc=0;
+function step(){ if(!hold && !lb.classList.contains('on') && !$('#sua') && !panel.classList.contains('on') && !atEnd()){acc+=0.9; if(acc>=1){scrollBy(0,Math.floor(acc)); acc-=Math.floor(acc)}} requestAnimationFrame(step) }
+$('#env').addEventListener('click',()=>{ if(started)return; started=true; hold=true; resume(3500); requestAnimationFrame(step) });
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
