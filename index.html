@@ -169,6 +169,7 @@ const CFG = {
   // Nhạc nền: lấy từ kho nhạc của studio (github.com/phamducstudio-creator/nhac-thiep).
   // Đổi bài mặc định: sửa chữ trong musicName (khớp một phần tên bài trong kho), hoặc dán mã bài vào musicId.
   musicName: "Váy Cưới",
+  musicFallback: "Beautiful In White",   // bài phát tạm khi kho chưa có bài musicName
   musicId: "",
   studioZalo: "0967761516"
 };
@@ -371,17 +372,23 @@ const norm=t=>(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d')
 function renderList(){ $('#mlist').innerHTML=songs.filter(x=>!x.rieng||x.id===curId).map(x=>'<button data-id="'+x.id+'" class="'+(x.id===curId?'cur':'')+'">'+(x.id===curId?'♪ ':'')+x.ten+'</button>').join('')||'<small>Chưa có bài nào.</small>'; }
 function pick(id,play){const x=songs.find(y=>y.id===id); if(!x)return; curId=id; aud.src=KHO+x.file; renderList(); try{localStorage.setItem('nhacThiep',id)}catch(e){} if(play)aud.play().catch(()=>{}); }
 $('#mlist').onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.id,true)};
-$('#moff').onclick=()=>{aud.pause();panel.classList.remove('on')};
+$('#moff').onclick=()=>{userOff=true;aud.pause();panel.classList.remove('on')};
 mus.onclick=()=>{ if(!aud.paused&&!panel.classList.contains('on')){panel.classList.add('on');return} if(aud.paused&&curId&&!panel.classList.contains('on')){aud.play().catch(()=>{});panel.classList.add('on');return} panel.classList.toggle('on') };
 fetch(KHO+'list.json').then(r=>r.json()).then(d=>{
   songs=d.bai||[];
   const qs=new URLSearchParams(location.search).get('nhac'); let saved=''; try{saved=localStorage.getItem('nhacThiep')||''}catch(e){}
   let id=qs||saved||CFG.musicId; if(!id&&CFG.musicName){const m=songs.find(x=>norm(x.ten).includes(norm(CFG.musicName))); if(m)id=m.id}
-  if(id&&songs.some(x=>x.id===id))pick(id,false); else renderList();
+  const find=n=>n&&songs.find(x=>norm(x.ten).includes(norm(n)));
+  if(!id||!songs.some(x=>x.id===id)){const m=find(CFG.musicFallback)||songs.find(x=>!x.rieng); if(m)id=m.id}
+  if(id)pick(id,wantPlay); else renderList();
 }).catch(()=>{mus.style.display='none'});
+// tự phát nhạc ở lần chạm đầu tiên (trình duyệt điện thoại chặn phát nhạc khi chưa chạm)
+let wantPlay=false, userOff=false;
+const tryPlay=()=>{ if(userOff)return; wantPlay=true; if(aud.src&&aud.paused)aud.play().catch(()=>{}); };
+['pointerdown','touchstart','click','keydown','scroll'].forEach(ev=>addEventListener(ev,tryPlay,{once:true,passive:true}));
 
 // mở phong bì
-$('#env').onclick=()=>{const e=$('#env');if(e.classList.contains('open'))return;e.classList.add('open');if(aud.src)aud.play().catch(()=>{});
+$('#env').onclick=()=>{const e=$('#env');if(e.classList.contains('open'))return;e.classList.add('open');tryPlay();
   setTimeout(()=>{e.classList.add('gone');document.body.classList.remove('lock')},1100)};
 
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
