@@ -144,7 +144,7 @@ footer b{color:var(--gold-l);font-family:var(--display);font-weight:500;letter-s
 #toast.on{opacity:1;transform:translate(-50%,0)}
 
 /* Nhạc nền */
-#mpanel{position:fixed;right:14px;bottom:68px;z-index:60;width:min(270px,80vw);max-height:50vh;overflow:auto;background:var(--white);border-radius:12px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.3);display:none;font-size:13px}#mpanel.on{display:block}#mpanel b{display:block;font-family:var(--display);color:var(--petrol);margin-bottom:6px}#mlist button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #e5e5e0;padding:9px 4px;font:inherit;color:var(--ink);cursor:pointer}#mlist button.cur{color:var(--gold);font-weight:600}#moff{margin-top:8px;padding:5px 12px}
+#mpanel{position:fixed;right:14px;bottom:68px;z-index:60;width:min(270px,80vw);max-height:50vh;overflow:auto;background:var(--white);border-radius:12px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.3);display:none;font-size:13px}#mpanel.on{display:block}#mpanel b{display:block;font-family:var(--display);color:var(--petrol);margin-bottom:6px}#mlist button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #e5e5e0;padding:9px 4px;font:inherit;color:var(--ink);cursor:pointer}#mlist button.cur{color:var(--gold);font-weight:600}#moff{margin-top:8px;padding:5px 12px}#mset{display:block;margin-top:10px;font-size:11.5px;color:var(--soft);text-decoration:underline}
 #mus{position:fixed;right:14px;bottom:18px;z-index:60;width:42px;height:42px;border-radius:50%;border:1px solid var(--gold);background:rgba(110,20,32,.88);color:var(--gold-l);font-size:20px;line-height:1;font-family:"Segoe UI Symbol","Apple Color Emoji",system-ui,sans-serif;cursor:pointer;display:block}#mus.spin{animation:sp 6s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 #sua{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:130;width:min(380px,92vw);max-height:86vh;overflow:auto;background:#fff;border-radius:14px;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.4);font-size:14px}#sua h3{font-family:var(--display);color:var(--petrol);margin-bottom:6px}#sua .r{display:flex;gap:6px;align-items:center;border-bottom:1px solid #eee;padding:8px 0}#sua .r span{flex:1}#sua .hd{font-size:12.5px;color:var(--soft);margin:12px 0}
 </style>
@@ -285,7 +285,7 @@ const CFG = {
 <div id="lb"><button class="x" aria-label="Đóng">×</button><button class="p" aria-label="Trước">‹</button><img alt=""><button class="n" aria-label="Sau">›</button></div>
 <audio id="aud" loop preload="none"></audio>
 <button id="mus" aria-label="Nhạc nền">♪</button>
-<div id="mpanel"><b>Nhạc nền</b><div id="mlist"></div><button class="btn" id="moff">Tắt nhạc</button></div>
+<div id="mpanel"><b>Nhạc nền</b><div id="mlist"></div><button class="btn" id="moff">Tắt nhạc</button><a href="#" id="mset">⚙ Đổi nhạc mặc định (studio)</a></div>
 <div id="toast"></div>
 
 <script>
@@ -373,6 +373,7 @@ const norm=t=>(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d')
 function renderList(){ $('#mlist').innerHTML=songs.filter(x=>!x.rieng||x.id===curId).map(x=>'<button data-id="'+x.id+'" class="'+(x.id===curId?'cur':'')+'">'+(x.id===curId?'♪ ':'')+x.ten+'</button>').join('')||'<small>Chưa có bài nào.</small>'; }
 function pick(id,play){const x=songs.find(y=>y.id===id); if(!x)return; curId=id; aud.src=KHO+x.file; renderList(); try{localStorage.setItem('nhacThiep',id)}catch(e){} if(play)aud.play().catch(()=>{}); }
 $('#mlist').onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.id,true)};
+$('#mset').onclick=e=>{e.preventDefault();panel.classList.remove('on');if(!$('#sua'))moSua()};
 $('#moff').onclick=()=>{userOff=true;aud.pause();panel.classList.remove('on')};
 mus.onclick=()=>{ if(!aud.paused&&!panel.classList.contains('on')){panel.classList.add('on');return} if(aud.paused&&curId&&!panel.classList.contains('on')){aud.play().catch(()=>{});panel.classList.add('on');return} panel.classList.toggle('on') };
 Promise.all([fetch(KHO+'list.json').then(r=>r.json()), fetch('nhac.txt?t='+Date.now()).then(r=>r.ok?r.text():'').catch(()=>'')]).then(([d,txt])=>{
@@ -384,10 +385,9 @@ Promise.all([fetch(KHO+'list.json').then(r=>r.json()), fetch('nhac.txt?t='+Date.
   const find=n=>n&&songs.find(x=>norm(x.ten).includes(norm(n)));
   if(!id||!songs.some(x=>x.id===id)){const m=find(CFG.musicFallback)||songs.find(x=>!x.rieng); if(m)id=m.id}
   if(id)pick(id,wantPlay); else renderList();
-  if(SUA) moSua();
 }).catch(()=>{mus.style.display='none'});
-// chế độ sửa nhạc cho studio: mở link thiệp thêm ?sua
-const SUA=new URLSearchParams(location.search).has('sua');
+// bảng đổi nhạc mặc định: mở từ nút ♪ → Đổi nhạc mặc định
+const SUA=false;
 const EDIT='https://github.com/phamducstudio-creator/thiep-tin-lai/edit/main/nhac.txt';
 const UP='https://github.com/phamducstudio-creator/nhac-thiep/upload/main/tai-len/rieng';
 function moSua(){
