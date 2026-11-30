@@ -2,7 +2,7 @@
  * Kho lời chúc + xác nhận tham dự cho thiệp cưới online Phạm Đức Studio.
  * Gắn vào 1 Google Sheet (Extensions → Apps Script), Deploy → Web app:
  *   Execute as: Me · Who has access: Anyone.
- * Mỗi thiệp gửi kèm mã c (ví dụ "tin-lai"), dữ liệu các thiệp nằm chung 2 trang tính.
+ * Mỗi thiệp gửi kèm mã ma (ví dụ "tin-lai"), dữ liệu các thiệp nằm chung 2 trang tính.
  */
 const SH_WISH = 'LoiChuc', SH_RSVP = 'XacNhan';
 
@@ -16,7 +16,7 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
 function clean_(s, n) { return String(s || '').replace(/[<>]/g, '').trim().slice(0, n); }
 
 function doGet(e) {
-  const p = e.parameter || {}, c = clean_(p.c, 40);
+  const p = e.parameter || {}, c = clean_(p.ma, 40);
   if (p.action === 'loichuc' && c) {
     const sh = sheet_(SH_WISH, ['Thời gian', 'Thiệp', 'Tên', 'Lời chúc', 'Ẩn']);
     const rows = sh.getDataRange().getValues().slice(1)
@@ -29,7 +29,7 @@ function doGet(e) {
 }
 
 function doPost(e) {
-  const p = e.parameter || {}, c = clean_(p.c, 40);
+  const p = e.parameter || {}, c = clean_(p.ma, 40);
   if (!c) return out_({ ok: false });
   const lock = LockService.getScriptLock(); lock.waitLock(10000);
   try {

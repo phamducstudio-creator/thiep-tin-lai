@@ -193,7 +193,7 @@ const CFG = {
   musicId: "",
   studioZalo: "0967761516",
   // Kho lời chúc + xác nhận (Google Apps Script). Để trống thì khách gửi qua Zalo cho cô dâu.
-  api: "",
+  api: "https://script.google.com/macros/s/AKfycbynKRQ9o-GlM0ssHLddp6gRn7BNjQqqNLA7TQMlJLlx0QpkRMJWnRomF7z6UTZ3XJa8/exec",
   code: "tin-lai"
 };
 </script>
@@ -419,7 +419,7 @@ $('#zalo').textContent=CFG.studioZalo.replace(/(\d{4})(\d{3})(\d{3})/,'$1 $2 $3'
 
 // ===== xác nhận tham dự + lời chúc =====
 const esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const post=o=>fetch(CFG.api,{method:'POST',body:new URLSearchParams(Object.assign({c:CFG.code},o))}).then(r=>r.json());
+const post=o=>fetch(CFG.api,{method:'POST',body:new URLSearchParams(Object.assign({ma:CFG.code},o))}).then(r=>r.json());
 const quaZalo=(txt)=>{ // chưa có kho: chép tin nhắn rồi mở Zalo cô dâu
   const go=()=>{toast('Đã chép tin nhắn, dán vào Zalo cô dâu để gửi');setTimeout(()=>open('https://zalo.me/'+CFG.bridePhone,'_blank'),700)};
   navigator.clipboard?navigator.clipboard.writeText(txt).then(go,go):go(); };
@@ -438,7 +438,7 @@ $('#rsvpForm').onsubmit=e=>{e.preventDefault();
 const wishHtml=w=>'<div class="wish"><b>'+esc(w.ten||'Khách mời')+'</b><p>'+esc(w.loi)+'</p>'+(w.t?'<small>'+new Date(w.t).toLocaleDateString('vi-VN')+'</small>':'')+'</div>';
 function taiLoiChuc(){
   if(!CFG.api){$('#wall').innerHTML='';return}
-  fetch(CFG.api+'?action=loichuc&c='+encodeURIComponent(CFG.code)).then(r=>r.json()).then(d=>{
+  fetch(CFG.api+'?action=loichuc&ma='+encodeURIComponent(CFG.code)).then(r=>r.json()).then(d=>{
     const l=(d&&d.loichuc)||[]; $('#wall').innerHTML=l.length?l.map(wishHtml).join(''):'<div class="empty">Hãy là người đầu tiên gửi lời chúc 💌</div>';
   }).catch(()=>{});
 }
