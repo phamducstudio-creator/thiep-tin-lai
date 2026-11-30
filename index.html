@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tín &amp; Lài — Thiệp cưới</title>
+<meta name="description" content="Chúc mừng ngày cưới Tín &amp; Lài">
+<meta property="og:title" content="Tín &amp; Lài — Thiệp cưới">
+<meta property="og:description" content="Chúc mừng ngày cưới Tín &amp; Lài · 12.12.2026">
+<meta property="og:image" content="https://phamducstudio-creator.github.io/thiep-tin-lai/img/02.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&family=Sacramento&display=swap" rel="stylesheet">
+<style>
+:root{
+  --petrol:#163C45; --petrol2:#1f505b; --paper:#F4F4F2; --white:#FDFDFB;
+  --gold:#C79A44; --gold-l:#E4C583; --ink:#14262B; --soft:#5d7076;
+  --display:'Playfair Display',Georgia,serif; --body:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; --script:Sacramento,'Playfair Display',cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--petrol);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.page{max-width:440px;margin:0 auto;background:var(--paper);box-shadow:0 0 60px rgba(0,0,0,.35);overflow:hidden}
+.script{font-family:var(--script);font-weight:400;color:var(--petrol2);text-align:center;line-height:1.1}
+.h-script{font-size:52px;margin-bottom:10px}
+section{padding:54px 18px 10px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* Phong bì */
+#env{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 40%,#fdfdfb,#ecece8);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .9s ease,visibility .9s;cursor:pointer}
+#env.gone{opacity:0;visibility:hidden}
+#env .sub{font-family:var(--display);font-style:italic;font-size:14px;color:var(--soft)}
+#env .nm{font-family:var(--display);font-size:28px;color:var(--petrol);font-weight:500}
+.envelope{position:relative;width:min(78vw,320px);aspect-ratio:1.5;background:linear-gradient(160deg,#2a6270,#163C45);border-radius:4px;box-shadow:0 22px 40px rgba(22,60,69,.35)}
+.envelope::before,.envelope::after{content:"";position:absolute;inset:0;background:inherit;clip-path:polygon(0 100%,50% 48%,100% 100%);opacity:.92;filter:brightness(.9)}
+.envelope::after{clip-path:polygon(0 0,50% 58%,100% 0);filter:brightness(1.12);transition:transform .8s ease;transform-origin:top}
+#env.open .envelope::after{transform:rotateX(180deg)}
+.seal{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-26px 0 0 -32px;border-radius:50%;z-index:3;background:radial-gradient(circle at 35% 30%,#ecd08f,#C79A44 60%,#9b7430);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-style:italic;color:#5a4012;font-size:19px;box-shadow:0 4px 10px rgba(0,0,0,.35);transition:opacity .4s}
+#env.open .seal{opacity:0}
+#env .tap{font-size:11px;letter-spacing:.22em;color:var(--soft);text-transform:uppercase}
+
+/* Bìa */
+.hero{position:relative;height:min(118vw,520px);min-height:480px;color:var(--white);text-align:center;overflow:hidden;padding:0}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%;transform:scale(1.06);animation:kb 14s ease-out forwards}
+@keyframes kb{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.18) 0%,rgba(0,0,0,0) 24%,rgba(22,60,69,0) 48%,rgba(22,60,69,.92) 100%)}
+.hero .top{position:absolute;top:6px;left:0;right:0;z-index:2}
+.hero .top .script{color:var(--white);font-size:70px;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.hero .bot{position:absolute;left:0;right:0;bottom:22px;z-index:2;padding:0 16px}
+.std{font-size:11px;letter-spacing:.3em;color:var(--gold-l);text-transform:uppercase;font-weight:500}
+.names{font-family:var(--display);font-style:italic;font-size:34px;line-height:1.15;margin:6px 0 4px;font-weight:500}
+.names i{color:var(--gold-l);font-size:.62em;padding:0 4px}
+.hdate{font-family:var(--display);letter-spacing:.14em;font-size:14px}
+
+/* Cặp đôi */
+.couple{display:grid;grid-template-columns:1fr 92px 1fr;align-items:center;text-align:center;gap:4px}
+.couple small{display:block;font-size:10px;letter-spacing:.22em;color:var(--gold);text-transform:uppercase}
+.couple h3{font-family:var(--display);color:var(--petrol);font-size:20px;font-weight:600}
+.mono{width:78px;height:78px;border-radius:50%;border:1.5px solid var(--gold);margin:auto;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-style:italic;color:var(--petrol2);font-size:22px;background:var(--white)}
+.mono i{color:var(--gold);font-size:.7em;padding:0 2px}
+.quote{font-family:var(--display);font-style:italic;color:var(--petrol);text-align:center;font-size:16px;line-height:1.95;margin:26px 6px 0}
+
+/* Our story */
+.story-t{font-family:var(--display);font-style:italic;color:var(--petrol);text-align:center;font-size:15.5px;line-height:1.9;margin:0 4px 22px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.duo figure{text-align:center}
+.duo img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 25%;border-radius:4px;box-shadow:0 8px 20px rgba(22,60,69,.18)}
+.duo figcaption{font-family:var(--display);font-weight:600;color:var(--petrol);margin-top:8px;font-size:16px}
+.calls{display:flex;gap:6px;justify-content:center;margin-top:8px;flex-wrap:wrap}.calls .btn{padding:6px 12px;font-size:12px}
+.duo small{display:block;font-family:var(--body);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.collage{display:grid;grid-template-columns:1.05fr 1fr;grid-template-rows:1fr 1fr;gap:8px;height:440px;margin-top:10px}
+.collage img{width:100%;height:100%;object-fit:cover;border-radius:4px;box-shadow:0 8px 20px rgba(22,60,69,.15)}
+.collage img:first-child{grid-row:1/3}
+.bleed{margin:34px -18px 0;height:420px;position:relative}
+.bleed img{width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.veil{margin:0 -18px;padding:26px 28px 30px;position:relative;background:linear-gradient(180deg,var(--paper),#dfe9ea 14%,#dfe9ea 86%,var(--paper))}
+.veil img{width:100%;border-radius:3px;box-shadow:0 12px 28px rgba(22,60,69,.28);aspect-ratio:3/2;object-fit:cover}
+.veil img+img{margin-top:14px}
+
+/* Đếm ngược */
+.cal{background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.6));border-radius:10px;padding:14px 12px 10px;box-shadow:0 6px 22px rgba(22,60,69,.12);border:1px solid rgba(22,60,69,.08)}
+.cal h4{font-family:var(--display);text-align:center;color:var(--petrol);font-weight:600;margin-bottom:6px}
+.cal .g{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;row-gap:4px;font-family:var(--display);font-size:13px}
+.cal .g b{font-family:var(--body);font-weight:500;font-size:10px;color:var(--soft);padding:3px 0}
+.cal .g span.on{background:var(--petrol2);color:var(--gold-l);border-radius:50%;width:26px;height:26px;line-height:26px;margin:auto;font-weight:600}
+.when{text-align:center;margin-top:16px}
+.when strong{display:block;font-family:var(--display);color:var(--petrol);font-size:16px}
+.when em{font-size:12px;color:var(--soft)}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.cd div{background:var(--petrol);color:var(--gold-l);border-radius:5px;text-align:center;padding:10px 0 8px;font-family:var(--display);font-size:22px;font-weight:600;line-height:1.1}
+.cd div small{display:block;font-family:var(--body);font-size:9.5px;letter-spacing:.14em;color:#d6e0e2;font-weight:500;margin-top:4px}
+.btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--gold);color:var(--petrol);border-radius:99px;padding:7px 16px;font-size:12.5px;font-weight:500;background:transparent;font-family:var(--body);cursor:pointer}
+.btn.fill{background:var(--petrol);color:var(--white);border-color:var(--petrol)}
+.center{text-align:center;margin-top:14px}
+.pending{background:#fff;border:1px dashed var(--gold);border-radius:8px;padding:18px;text-align:center;font-family:var(--display);font-style:italic;color:var(--petrol)}
+
+/* Địa điểm */
+.sub-t{text-align:center;font-size:13px;color:var(--soft);margin-bottom:18px}
+.ev{display:flex;gap:14px;padding:6px 0 18px;border-bottom:1px dashed rgba(22,60,69,.2)}
+.ev .d{flex:none;width:50px;height:54px;background:var(--petrol);color:var(--gold-l);border-radius:4px;text-align:center;font-family:var(--display);font-size:19px;font-weight:600;padding-top:6px;line-height:1.1}
+.ev .d small{display:block;font-family:var(--body);font-size:9px;letter-spacing:.1em;color:#d6e0e2;font-weight:500;margin-top:3px}
+.ev h5{font-family:var(--display);font-size:18px;color:var(--petrol);font-weight:600;line-height:1.3}
+.ev .tm{font-size:12.5px;color:var(--gold);font-weight:500}
+.ev p{font-size:13.5px;margin:4px 0 10px;color:var(--ink)}
+.map{margin-top:18px;border-radius:8px;overflow:hidden;box-shadow:0 6px 20px rgba(22,60,69,.15);border:0;width:100%;height:260px;display:block}
+
+/* Gia đình */
+.fam{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center}
+.fam div{background:var(--white);border-radius:8px;padding:18px 8px;border:1px solid rgba(22,60,69,.08)}
+.fam small{display:block;font-size:10px;letter-spacing:.22em;color:var(--gold);text-transform:uppercase;font-weight:500;margin-bottom:8px}
+.fam p{font-family:var(--display);color:var(--petrol);font-size:15px;line-height:1.7}
+
+/* Album */
+.album{columns:2;column-gap:8px}
+.album img{width:100%;border-radius:4px;margin-bottom:8px;cursor:zoom-in;break-inside:avoid;box-shadow:0 6px 16px rgba(22,60,69,.14)}
+#lb{position:fixed;inset:0;z-index:90;background:rgba(10,24,28,.96);display:none;align-items:center;justify-content:center}
+#lb.on{display:flex}
+#lb img{max-width:94vw;max-height:88vh;border-radius:3px}
+#lb button{position:absolute;background:none;border:0;color:#fff;font-size:34px;padding:14px 18px;cursor:pointer}
+#lb .x{top:6px;right:6px}#lb .p{left:2px;top:50%}#lb .n{right:2px;top:50%}
+
+/* Mừng cưới */
+.gift{background:var(--white);border-radius:12px;padding:20px 16px;text-align:center;box-shadow:0 6px 20px rgba(22,60,69,.12);border:1px solid rgba(22,60,69,.08)}
+.gift img{width:210px;margin:6px auto 12px;border-radius:6px;border:1px solid #e5e5e0}
+.gift .bk{font-size:11px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;font-weight:500}
+.gift .ac{font-family:var(--display);font-size:20px;color:var(--petrol);font-weight:600;margin:4px 0 0;letter-spacing:.04em}
+.gift .nm{font-size:13px;color:var(--soft);margin-bottom:12px}
+
+/* Cảm ơn */
+.thanks{position:relative;margin-top:50px;height:520px;color:var(--white);text-align:center;display:flex;align-items:flex-end;justify-content:center;padding:0 20px 34px}
+.thanks img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.thanks::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,60,69,.15),rgba(22,60,69,.9))}
+.thanks div{position:relative;z-index:2}
+.thanks .script{color:var(--white);font-size:56px}
+.thanks p{font-family:var(--display);font-style:italic;font-size:15px;margin-top:6px}
+footer{background:var(--petrol);color:#cfdadd;text-align:center;font-size:12px;padding:22px 16px 40px;line-height:1.8}
+footer b{color:var(--gold-l);font-family:var(--display);font-weight:500;letter-spacing:.06em}
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--petrol);color:#fff;padding:10px 18px;border-radius:99px;font-size:13px;opacity:0;transition:.3s;z-index:120;pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* Nhạc nền */
+#mpanel{position:fixed;right:14px;bottom:68px;z-index:60;width:min(270px,80vw);max-height:50vh;overflow:auto;background:var(--white);border-radius:12px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.3);display:none;font-size:13px}#mpanel.on{display:block}#mpanel b{display:block;font-family:var(--display);color:var(--petrol);margin-bottom:6px}#mlist button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #e5e5e0;padding:9px 4px;font:inherit;color:var(--ink);cursor:pointer}#mlist button.cur{color:var(--gold);font-weight:600}#moff{margin-top:8px;padding:5px 12px}
+#mus{position:fixed;right:14px;bottom:18px;z-index:60;width:42px;height:42px;border-radius:50%;border:1px solid var(--gold);background:rgba(22,60,69,.88);color:var(--gold-l);font-size:18px;cursor:pointer;display:block}#mus.spin{animation:sp 6s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body class="lock">
+
+<!-- =================== THÔNG TIN THIỆP (sửa tại đây) =================== -->
+<script>
+const CFG = {
+  groom: "Tín",
+  bride: "Lài",
+  when: "2026-12-12T17:00",   // giờ Việt Nam
+  lunar: "",                  // chỉ điền khi khách cung cấp
+  eventName: "Lễ Thành Hôn",
+  venue: "Resort Cồn Khương — Sảnh Bamboo",
+  address: "Số 99A Nguyễn Hữu Cầu, Cồn Khương, P. Cái Khế, TP. Cần Thơ",
+  arrive: "",                 // ví dụ: "Đón khách từ 16:30"
+  groomPhone: "0793455536",
+  bridePhone: "0939898439",
+  groomParents: ["Ông Nguyễn Văn Hà", "Bà Nguyễn Thị Tuyết Hoa"],
+  brideParents: ["Bà Lê Thị Độ"],   // chỉ có mẹ
+  bank: { name:"Vietcombank", account:"0111000158446", holder:"CHIEM THI CAM LAI" },
+  // Nhạc nền: lấy từ kho nhạc của studio (github.com/phamducstudio-creator/nhac-thiep).
+  // Đổi bài mặc định: sửa chữ trong musicName (khớp một phần tên bài trong kho), hoặc dán mã bài vào musicId.
+  musicName: "Váy Cưới",
+  musicId: "",
+  studioZalo: "0967761516"
+};
+</script>
+
+<div id="env" role="button" aria-label="Chạm để mở thiệp">
+  <div class="sub">We're getting married</div>
+  <div class="nm" id="envNames"></div>
+  <div class="envelope"><div class="seal" id="seal"></div></div>
+  <div class="tap">Chạm để mở thiệp</div>
+</div>
+
+<main class="page">
+
+  <section class="hero" style="padding:0">
+    <img src="img/02.jpg" alt="Tín &amp; Lài">
+    <div class="top"><div class="script">Wedding</div></div>
+    <div class="bot">
+      <div class="std">Chúc mừng ngày cưới</div>
+      <div class="names" id="heroNames"></div>
+      <div class="hdate" id="heroDate"></div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="couple">
+      <div><small>Chú rể</small><h3 id="gName"></h3></div>
+      <div class="mono" id="mono"></div>
+      <div><small>Cô dâu</small><h3 id="bName"></h3></div>
+    </div>
+    <p class="quote">Hôm nay, trước sự chứng kiến của những người thân yêu, chúng ta chọn nhau không chỉ vì tình yêu mà còn vì sự tin tưởng, lòng kiên nhẫn, sự tha thứ và những ước mơ chung thật đẹp.</p>
+  </section>
+
+  <section class="reveal">
+    <h2 class="script h-script">Our Story</h2>
+    <p class="story-t">“Sau những khoảng lặng là cả một bầu trời nắng ấm. Cảm ơn sự bao dung đã đưa ta về lại bên nhau, để từ đây mình cùng xây đắp một mái ấm dịu dàng – nơi mỗi trang tiếp theo của cuộc đời, đều được lấp đầy bằng hạnh phúc vẹn tròn và tình yêu thương.”</p>
+    <div class="duo">
+      <figure><img src="img/05.jpg" alt="Chú rể" loading="lazy"><figcaption><small>Chú rể</small><span id="gName2"></span><div class="calls" id="gCalls"></div></figcaption></figure>
+      <figure><img src="img/03.jpg" alt="Cô dâu" loading="lazy"><figcaption><small>Cô dâu</small><span id="bName2"></span><div class="calls" id="bCalls"></div></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="reveal" style="padding-top:44px">
+    <h2 class="script h-script" style="font-size:44px">love you</h2>
+    <div class="collage">
+      <img src="img/07.jpg" alt="" loading="lazy">
+      <img src="img/14.jpg" alt="" loading="lazy" style="object-position:50% 30%">
+      <img src="img/15.jpg" alt="" loading="lazy" style="object-position:50% 30%">
+    </div>
+    <div class="bleed"><img src="img/08.jpg" alt="" loading="lazy"></div>
+  </section>
+
+  <div class="veil reveal">
+    <img src="img/20.jpg" alt="" loading="lazy">
+    <img src="img/21.jpg" alt="" loading="lazy" style="object-position:50% 40%">
+  </div>
+
+  <section class="reveal">
+    <h2 class="script h-script">Wedding Time</h2>
+    <div id="timeBox"></div>
+  </section>
+
+  <section class="reveal">
+    <h2 class="script h-script">Address</h2>
+    <p class="sub-t">Chương trình &amp; địa điểm</p>
+    <div class="ev">
+      <div class="d" id="evDate">—<small>&nbsp;</small></div>
+      <div>
+        <h5 id="evName"></h5>
+        <div class="tm" id="evTime"></div>
+        <p id="evPlace"></p>
+        <a class="btn" id="dir" target="_blank" rel="noopener">📍 Chỉ đường</a>
+      </div>
+    </div>
+    <iframe class="map" id="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Bản đồ"></iframe>
+  </section>
+
+  <section class="reveal" style="padding-top:44px">
+    <div class="fam">
+      <div><small>Nhà trai</small><p id="famG"></p></div>
+      <div><small>Nhà gái</small><p id="famB"></p></div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <h2 class="script h-script">Album</h2>
+    <div class="album" id="album"></div>
+  </section>
+
+  <section class="reveal">
+    <h2 class="script h-script">Mừng cưới</h2>
+    <p class="sub-t">Quét mã QR hoặc chuyển khoản đến cô dâu</p>
+    <div class="gift">
+      <img src="img/qr.png" alt="Mã QR mừng cưới">
+      <div class="bk" id="bk"></div>
+      <div class="ac" id="ac"></div>
+      <div class="nm" id="holder"></div>
+      <button class="btn fill" id="copy">Sao chép số tài khoản</button>
+    </div>
+  </section>
+
+  <div class="thanks">
+    <img src="img/17.jpg" alt="" loading="lazy">
+    <div class="reveal"><div class="script">Thank you</div><p>Sự hiện diện của bạn là niềm vui của chúng mình.</p></div>
+  </div>
+  <footer>
+    <b>Phạm Đức Studio</b> · Cần Thơ<br>
+    Thiệp cưới online · Zalo <a href="#" id="zalo" style="color:var(--gold-l)"></a>
+  </footer>
+</main>
+
+<div id="lb"><button class="x" aria-label="Đóng">×</button><button class="p" aria-label="Trước">‹</button><img alt=""><button class="n" aria-label="Sau">›</button></div>
+<audio id="aud" loop preload="none"></audio>
+<button id="mus" aria-label="Nhạc nền">♪</button>
+<div id="mpanel"><b>Nhạc nền</b><div id="mlist"></div><button class="btn" id="moff">Tắt nhạc</button></div>
+<div id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const pad=n=>String(n).padStart(2,'0');
+const ini=s=>s.trim().split(/\s+/).pop()[0];
+const mono=ini(CFG.groom)+'<i>&</i>'+ini(CFG.bride);
+
+$('#envNames').textContent=CFG.groom+' & '+CFG.bride;
+$('#heroNames').innerHTML=CFG.groom+' <i>&</i> '+CFG.bride;
+$('#gName').textContent=$('#gName2').textContent=CFG.groom;
+$('#bName').textContent=$('#bName2').textContent=CFG.bride;
+$('#mono').innerHTML=mono; $('#seal').innerHTML=mono;
+document.title=CFG.groom+' & '+CFG.bride+' — Thiệp cưới';
+
+$('#famG').innerHTML=CFG.groomParents.join('<br>');
+$('#famB').innerHTML=CFG.brideParents.join('<br>');
+
+// liên hệ
+const calls=(id,p)=>{$(id).innerHTML='<a class="btn" href="tel:'+p+'">📞 '+p.replace(/(\d{4})(\d{3})(\d{3})/,'$1 $2 $3')+'</a><a class="btn" href="https://zalo.me/'+p+'" target="_blank" rel="noopener">Zalo</a>'};
+calls('#gCalls',CFG.groomPhone); calls('#bCalls',CFG.bridePhone);
+
+// địa điểm
+$('#evName').textContent=CFG.eventName;
+$('#evPlace').innerHTML='<b>'+CFG.venue+'</b><br>'+CFG.address;
+const q=encodeURIComponent('Resort Cồn Khương, '+CFG.address);
+$('#dir').href='https://www.google.com/maps/search/?api=1&query='+q;
+$('#map').src='https://maps.google.com/maps?q='+q+'&z=15&output=embed&hl=vi';
+
+// thời gian
+const T=['Chủ Nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
+if(CFG.when){
+  const d=new Date(CFG.when+'+07:00'), L=new Date(d.getTime()+7*3600e3);
+  const D=L.getUTCDate(),M=L.getUTCMonth(),Y=L.getUTCFullYear(),wd=T[L.getUTCDay()],hm=pad(L.getUTCHours())+':'+pad(L.getUTCMinutes());
+  $('#heroDate').textContent=pad(D)+' | '+pad(M+1)+' | '+Y+'  ·  '+hm;
+  $('#evDate').innerHTML=pad(D)+'<small>TH '+pad(M+1)+'</small>';
+  $('#evTime').textContent=wd+' · '+pad(D)+'/'+pad(M+1)+' · '+hm+(CFG.arrive?' — '+CFG.arrive:'');
+  const first=new Date(Date.UTC(Y,M,1)).getUTCDay(), days=new Date(Date.UTC(Y,M+1,0)).getUTCDate(), off=(first+6)%7;
+  let cells=['T2','T3','T4','T5','T6','T7','CN'].map(x=>'<b>'+x+'</b>').join('');
+  for(let i=0;i<off;i++)cells+='<span></span>';
+  for(let i=1;i<=days;i++)cells+=i===D?'<span class="on">'+i+'</span>':'<span>'+i+'</span>';
+  $('#timeBox').innerHTML='<div class="cal"><h4>Tháng '+pad(M+1)+' · '+Y+'</h4><div class="g">'+cells+'</div></div>'+
+   '<div class="when"><strong>'+wd+', ngày '+pad(D)+' tháng '+pad(M+1)+' năm '+Y+' · '+hm+'</strong>'+(CFG.lunar?'<em>'+CFG.lunar+' (âm lịch)</em>':'')+'</div>'+
+   '<div class="cd"><div id="c1">0<small>NGÀY</small></div><div id="c2">0<small>GIỜ</small></div><div id="c3">0<small>PHÚT</small></div><div id="c4">0<small>GIÂY</small></div></div>'+
+   '<div class="center"><button class="btn" id="ics">📅 Lưu ngày cưới vào lịch</button></div>';
+  const tick=()=>{let s=Math.max(0,Math.floor((d-Date.now())/1000));
+    const v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];
+    v.forEach((x,i)=>$('#c'+(i+1)).firstChild.nodeValue=pad(x));};
+  tick(); setInterval(tick,1000);
+  $('#ics').onclick=()=>{
+    const f=x=>x.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z', e=new Date(d.getTime()+3*3600e3);
+    const ics=['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT','DTSTART:'+f(d),'DTEND:'+f(e),'SUMMARY:'+CFG.eventName+' '+CFG.groom+' & '+CFG.bride,'LOCATION:'+CFG.venue+', '+CFG.address,'END:VEVENT','END:VCALENDAR'].join('\r\n');
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='dam-cuoi.ics';a.click();};
+}else{
+  $('#heroDate').textContent='Thời gian sẽ được cập nhật';
+  $('#evTime').textContent='Thời gian sẽ được cập nhật';
+  $('#timeBox').innerHTML='<div class="pending">Ngày &amp; giờ tổ chức lễ sẽ được cập nhật sớm.</div>';
+}
+
+// album + xem lớn
+const ids=['01','04','06','09','10','11','12','13','16','18','19','22'];
+$('#album').innerHTML=ids.map(i=>'<img src="img/'+i+'.jpg" alt="" loading="lazy">').join('');
+const imgs=[...document.querySelectorAll('.album img')]; let cur=0;
+const lb=$('#lb'), show=i=>{cur=(i+imgs.length)%imgs.length;lb.querySelector('img').src=imgs[cur].src;lb.classList.add('on')};
+imgs.forEach((im,i)=>im.onclick=()=>show(i));
+lb.querySelector('.x').onclick=()=>lb.classList.remove('on');
+lb.querySelector('.p').onclick=e=>{e.stopPropagation();show(cur-1)};
+lb.querySelector('.n').onclick=e=>{e.stopPropagation();show(cur+1)};
+lb.onclick=e=>{if(e.target===lb)lb.classList.remove('on')};
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+
+// mừng cưới
+$('#bk').textContent=CFG.bank.name; $('#ac').textContent=CFG.bank.account; $('#holder').textContent=CFG.bank.holder;
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)};
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(CFG.bank.account)}catch(e){const t=document.createElement('textarea');t.value=CFG.bank.account;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}toast('Đã sao chép số tài khoản')};
+
+$('#zalo').textContent=CFG.studioZalo.replace(/(\d{4})(\d{3})(\d{3})/,'$1 $2 $3'); $('#zalo').href='https://zalo.me/'+CFG.studioZalo;
+
+// nhạc nền từ kho nhạc studio
+const KHO='https://raw.githubusercontent.com/phamducstudio-creator/nhac-thiep/main/';
+const aud=$('#aud'),mus=$('#mus'),panel=$('#mpanel'); let songs=[],curId='';
+const setSpin=()=>mus.classList.toggle('spin',!aud.paused);
+aud.addEventListener('play',setSpin);aud.addEventListener('pause',setSpin);
+const norm=t=>(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').toLowerCase();
+function renderList(){ $('#mlist').innerHTML=songs.filter(x=>!x.rieng||x.id===curId).map(x=>'<button data-id="'+x.id+'" class="'+(x.id===curId?'cur':'')+'">'+(x.id===curId?'♪ ':'')+x.ten+'</button>').join('')||'<small>Chưa có bài nào.</small>'; }
+function pick(id,play){const x=songs.find(y=>y.id===id); if(!x)return; curId=id; aud.src=KHO+x.file; renderList(); try{localStorage.setItem('nhacThiep',id)}catch(e){} if(play)aud.play().catch(()=>{}); }
+$('#mlist').onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.id,true)};
+$('#moff').onclick=()=>{aud.pause();panel.classList.remove('on')};
+mus.onclick=()=>{ if(!aud.paused&&!panel.classList.contains('on')){panel.classList.add('on');return} if(aud.paused&&curId&&!panel.classList.contains('on')){aud.play().catch(()=>{});panel.classList.add('on');return} panel.classList.toggle('on') };
+fetch(KHO+'list.json').then(r=>r.json()).then(d=>{
+  songs=d.bai||[];
+  const qs=new URLSearchParams(location.search).get('nhac'); let saved=''; try{saved=localStorage.getItem('nhacThiep')||''}catch(e){}
+  let id=qs||saved||CFG.musicId; if(!id&&CFG.musicName){const m=songs.find(x=>norm(x.ten).includes(norm(CFG.musicName))); if(m)id=m.id}
+  if(id&&songs.some(x=>x.id===id))pick(id,false); else renderList();
+}).catch(()=>{mus.style.display='none'});
+
+// mở phong bì
+$('#env').onclick=()=>{const e=$('#env');if(e.classList.contains('open'))return;e.classList.add('open');if(aud.src)aud.play().catch(()=>{});
+  setTimeout(()=>{e.classList.add('gone');document.body.classList.remove('lock')},1100)};
+
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
